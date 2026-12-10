@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORS with Node.js — Practical Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- frontend/ contains the browser UI; its origin differs from the API's origin. -->
+  <main>
+    <p class="eyebrow">BACKEND ENGINEERING LABS</p>
+    <h1>Understand CORS by trying it.</h1>
+    <p>Change the request, watch the result, then inspect the browser's Network tab.</p>
+    <div class="config">
+      <p>This page's origin: <code id="origin"></code></p>
+      <label for="api-base">API address</label>
+      <input id="api-base" value="http://127.0.0.1:4020" type="url" spellcheck="false">
+      <p class="hint">5178 is allowed by default. Open <a href="http://127.0.0.1:5179">port 5179</a> to try the same requests from a disallowed origin.</p>
+    </div>
+
+    <h2>Origins and response access</h2>
+    <div class="buttons">
+      <button data-example="same">1. Same-origin GET</button>
+      <button data-example="missing">2. GET without CORS headers</button>
+      <button data-example="public">3. Public wildcard GET</button>
+      <button data-example="manual">4. Manual allowlist GET</button>
+      <button data-example="library">5. cors middleware GET</button>
+      <button data-example="hidden">6. Body allowed, header hidden</button>
+    </div>
+    <h2>Preflight and request behavior</h2>
+    <div class="buttons">
+      <button data-example="json">7. JSON POST with preflight</button>
+      <button data-example="badHeader">8. Header rejected by preflight</button>
+      <button data-example="simplePost">9. Simple POST, unreadable response</button>
+      <button data-example="opaque">10. Try mode: no-cors</button>
+    </div>
+    <h2>Cookies and credentials</h2>
+    <p class="hint">On the allowed origin, run 11 before 12. These are demo cookies, not a real login system.</p>
+    <div class="buttons">
+      <button data-example="login">11. Set demo cookie</button>
+      <button data-example="me">12. Send cookie with include</button>
+      <button data-example="omit">13. Leave cookie out</button>
+      <button data-example="badCredentials">14. Invalid wildcard + credentials</button>
+    </div>
+    <section aria-labelledby="result-title">
+      <h2 id="result-title">Result</h2>
+      <pre id="output" aria-live="polite">Choose an example above.</pre>
+    </section>
+    <p class="hint">Some buttons are supposed to fail. CORS is enforced by your browser; a successful curl request does not prove that browser JavaScript can read the response.</p>
+  </main>
+</body>
+</html>
