@@ -1,0 +1,7 @@
+# Installed dependencies can be recreated from package-lock.json.
+node_modules/
+# Personal configuration may contain credentials; commit .env.example instead.
+.env
+# Generated reports and local logs do not belong in the source repository.
+coverage/
+*.log
