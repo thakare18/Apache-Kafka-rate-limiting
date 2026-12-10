@@ -1,0 +1,32 @@
+# Root config: Docker Compose starts the external services used by the Node.js code.
+# The project name groups this lab's containers, network and data volumes.
+name: redis-course-lab
+services:
+  redis:
+    # Redis is a separate server; npm installs only its JavaScript client library.
+    image: redis:7.4-alpine
+    ports:
+      # host IP : host port : container port. Only this machine can reach port 6381.
+      - "127.0.0.1:6381:6379"
+    # AOF records writes so the named data volume can preserve them across restarts.
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      # --wait in the start command waits until this PING succeeds.
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 15
+  insight:
+    # Optional browser GUI: the "gui" profile keeps it off unless explicitly selected.
+    image: redis/redisinsight:latest
+    profiles: ["gui"]
+    ports:
+      - "127.0.0.1:5541:5540"
+    volumes:
+      - insight-data:/data
+volumes:
+  # Named volumes live in Docker storage, outside the GitHub source folder.
+  redis-data:
+  insight-data:
