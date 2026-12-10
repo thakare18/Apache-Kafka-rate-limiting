@@ -1,8 +1,0 @@
-# Reinstall dependencies with npm ci; do not commit the installed packages.
-node_modules/
-# Test reports and screenshots are generated locally.
-test-results/
-playwright-report/
-# Never commit private local environment settings.
-.env
-*.log
