@@ -1,0 +1,15 @@
+{
+  "name": "cors-with-nodejs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Commented Node.js CORS practicals for revision and interview preparation",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "dependencies": { "cors": "2.8.6", "express": "5.3.0" },
+  "devDependencies": { "@playwright/test": "1.65.2" }
+}
